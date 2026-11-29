@@ -1,0 +1,1 @@
+export default function SectionHeading({eyebrow,title,description,center=false}){return <div className={`${center?'text-center mx-auto':''} max-w-2xl mb-10`}><div className="eyebrow mb-3">{eyebrow}</div><h2 className="display-title text-4xl md:text-5xl text-forest">{title}</h2>{description&&<p className="mt-4 text-ink/65 leading-7">{description}</p>}</div>}

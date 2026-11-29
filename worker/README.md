@@ -1,0 +1,1 @@
+Cloudflare Pages Functions in `../functions/` are the deployed API runtime for this project. This folder is reserved for a future standalone Cloudflare Worker deployment if the API is separated from Pages.

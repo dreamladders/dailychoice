@@ -1,0 +1,3 @@
+import {json,authorized,githubCatalog,saveCatalog,validCatalog} from '../../_lib.js';
+export async function onRequestGet({request,env}){if(!await authorized(request,env))return json({error:'Unauthorized.'},401);try{const {content}=await githubCatalog(env);return json(content)}catch(e){return json({error:e.message},502)}}
+export async function onRequestPut({request,env}){if(!await authorized(request,env))return json({error:'Unauthorized.'},401);let data;try{data=await request.json()}catch{return json({error:'Invalid JSON.'},400)}if(!validCatalog(data))return json({error:'Catalogue validation failed. Check product fields, image URLs, pack sizes and availability.'},400);try{await saveCatalog(env,data);return json({ok:true})}catch(e){return json({error:e.message},502)}}

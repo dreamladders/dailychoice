@@ -1,0 +1,2 @@
+import { useEffect,useState } from 'react';import { products as starterProducts,categories as starterCategories } from '../data/catalog';
+export function useCatalog(){const [catalog,setCatalog]=useState({products:starterProducts,categories:starterCategories});useEffect(()=>{let active=true;fetch(`${import.meta.env.VITE_API_BASE||'/api'}/catalog`).then(r=>r.ok?r.json():Promise.reject()).then(data=>{if(active&&Array.isArray(data.products))setCatalog({products:data.products,categories:data.categories||[]})}).catch(()=>{});return()=>{active=false}},[]);return catalog}

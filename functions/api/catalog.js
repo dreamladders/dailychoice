@@ -1,0 +1,2 @@
+import {json,githubCatalog} from '../_lib.js';
+export async function onRequestGet({request,env}){try{if(env.GITHUB_TOKEN&&env.GITHUB_OWNER&&env.GITHUB_REPO){const {content}=await githubCatalog(env);return json(content,200)}if(env.ASSETS){const asset=await env.ASSETS.fetch(new URL('/catalog.json',request.url));if(asset.ok)return new Response(asset.body,{headers:{'Content-Type':'application/json','Cache-Control':'public, max-age=60'}})}return json({error:'Catalogue asset unavailable.'},503)}catch(e){return json({error:e.message},502)}}
